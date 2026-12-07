@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  camisas.html — PÁGINA DE UN PROYECTO
+  ---------------------------------------------------------------------
+  Se abre al hacer clic en el proyecto "Camisas" de la página principal.
+  Todas las páginas de proyecto (abrigo.html, americana.html,
+  camisas.html...) tienen exactamente la misma
+  estructura: solo cambian los textos y las fotos.
+
+  PARA CREAR LA PÁGINA DE UN PROYECTO NUEVO:
+    1. Duplica este archivo (clic derecho en VS Code → Copiar / Pegar)
+       y ponle un nombre sin espacios ni tildes: vestido.html
+    2. Cambia el <title>, el título, la etiqueta, la descripción y las fotos.
+    3. En index.html, enlaza el proyecto a la página nueva
+       (mira el comentario de la sección TRABAJOS).
+  =====================================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Camisas — Marta Lanzac Berrocal</title>
+  <meta name="description" content="Camisas: patronaje y confección. Portfolio de Marta Lanzac Berrocal.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== CABECERA / MENÚ =====================
+       Igual que en index.html, pero los enlaces empiezan por
+       "index.html", porque las secciones están en esa otra página.
+  -->
+  <header>
+    <nav class="menu">
+      <a href="index.html" class="nombre">Marta Lanzac Berrocal</a>
+      <ul>
+        <li><a href="index.html#trabajos">Trabajos</a></li>
+        <!-- <li><a href="index.html#sobre-mi">Sobre mí</a></li> -->
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- =====================================================================
+         La página tiene dos columnas:
+           - a la izquierda, el contenido: título, texto y tres secciones
+             de fotos (la prenda, el patrón y el proceso);
+           - a la derecha, un índice pequeño que se queda fijo al bajar.
+         Cada sección tiene un id (id="prenda", id="patron", id="proceso").
+         El índice y las tarjetas de la portada enlazan a esos id.
+         ===================================================================== -->
+    <div class="pagina-proyecto">
+
+      <div class="contenido">
+
+        <!-- ===================== TÍTULO Y TEXTO ===================== -->
+        <div class="ficha">
+          <a href="index.html#trabajos" class="etiqueta volver">← Trabajos</a>
+          <h1>Chaleco asimétrico</h1>
+          <p class="etiqueta">Patronaje y confección · 2026</p>
+          <!-- Aquí puedes escribir más que en la portada: varios párrafos <p> -->
+          <p class="descripcion">Chaleco asimétrico estilo chino. Confeccionado en un jacquard negro y forro en algodón. El patrón ha sido realizado a medida, cuenta con un cuello mao, y un corte delantero asimétrico que cierra con dos lazos. </p>
+        </div>
+
+
+        <!-- ===================== FOTOS =====================
+             Cada <img> es una foto. Se muestran en dos columnas, en el
+             mismo orden en que aparecen aquí, y se ven enteras (sin recortar).
+
+               src = dónde está la foto   (img/chaleco-negro/...)
+               alt = descripción breve, para buscadores y para personas
+                     con lectores de pantalla.
+
+             PARA AÑADIR UNA FOTO: guárdala en img/chaleco-negro/ (minúsculas,
+             sin espacios ni tildes), copia una línea <img> y cambia el nombre.
+             PARA QUITAR UNA FOTO: borra su línea.
+             PARA CAMBIAR EL ORDEN: mueve las líneas arriba o abajo.
+
+             En PATRÓN y PROCESO, cada <div class="sin-foto">Foto 1</div>
+             es un hueco gris. Sustitúyelo por una línea <img>, por ejemplo:
+               <img src="img/chaleco-negro/patron-1.jpg" alt="Patrón del delantero">
+        -->
+
+        <!-- 1. La prenda acabada -->
+        <section id="prenda" class="apartado">
+          <h2>La prenda</h2>
+          <div class="galeria">
+            <img src="img/chaleco-negro/chaleco-delantero.jpg" alt="Chaleco visto de frente">
+            <img src="img/chaleco-negro/chaleco-delantero1.jpg" alt="Chaleco visto de frente lado derecho">
+            <img src="img/chaleco-negro/chaleco-lazo.jpg" alt="Chaleco visto de frente lado izquierdo">
+            <img src="img/chaleco-negro/chaleco-lateral.jpg" alt="Chaleco visto de lado">
+            <img src="img/chaleco-negro/chaleco-trasero.jpg" alt="Chaleco visto de espaldas de cerca">
+            <img src="img/chaleco-negro/chaleco-abierto1.jpg" alt="Chaleco abierto">
+          </div>
+        </section>
+
+        <!-- 2. El patrón -->
+        <section id="patron" class="apartado">
+          <h2>Patrón</h2>
+          <div class="galeria">
+            <img src="img/chaleco-negro/proceso-1.jpg" alt="Chaleco proceso 1">
+          </div>
+        </section>
+
+        <!-- 3. El proceso -->
+        <section id="proceso" class="apartado">
+          <h2>Proceso</h2>
+          <div class="galeria">
+          
+          </div>
+        </section>
+
+      </div>
+
+
+      <!-- ===================== ÍNDICE (columna derecha) =====================
+           Cada enlace lleva a la sección con ese id. "#" solo = principio
+           de la página. Si añades una sección nueva, ponle un id y añade
+           aquí su enlace.
+      -->
+      <nav class="indice">
+        <ul>
+          <li><a href="#prenda">La prenda</a></li>
+          <li><a href="#patron">Patrón</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+        </ul>
+        <ul>
+          <li><a href="#">Volver arriba</a></li>
+          <li><a href="index.html#trabajos">Todos los trabajos</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+  </main>
+
+
+  <footer>© 2026 Marta Lanzac Berrocal</footer>
+
+</body>
+</html>

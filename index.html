@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  index.html — EL CONTENIDO DE LA WEB
+  ---------------------------------------------------------------------
+  Aquí están los textos y las fotos. El aspecto (colores, tamaños...)
+  está en style.css.
+
+  Cómo se lee el HTML: el contenido va entre una etiqueta de apertura
+  y otra de cierre, por ejemplo:
+
+      <h3>Abrigo</h3>         <- h3 = título pequeño
+      <p>Un párrafo.</p>      <- p  = párrafo
+
+  Las líneas entre <!- - y - -> (como esta) son comentarios: notas que
+  no se ven en la web. Puedes borrarlas cuando ya no las necesites.
+
+  Para editar: cambia solo el texto que hay ENTRE las etiquetas.
+  =====================================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título que aparece en la pestaña del navegador y en Google -->
+  <title>Marta Lanzac Berrocal — Portfolio</title>
+  <meta name="description" content="Portfolio de diseño de vestuario y patronaje de Marta Lanzac Berrocal.">
+
+  <!-- Tipografías (de Google Fonts) y hoja de estilos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== CABECERA / MENÚ ===================== -->
+  <header>
+    <nav class="menu">
+      <a href="#" class="nombre">Marta Lanzac Berrocal</a>
+      <ul>
+        <!-- href="#trabajos" lleva a la sección con id="trabajos" -->
+        <li><a href="#trabajos">Trabajos</a></li>
+        <!-- <li><a href="#sobre-mi">Sobre mí</a></li> -->
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- ===================== PORTADA ===================== -->
+    <div class="portada">
+      <!-- <br> = salto de línea -->
+      <h1>Portfolio</h1>
+      <p class="etiqueta">Valencia · Málaga</p>
+    </div>
+
+
+    <!-- ===================== TRABAJOS =====================
+         Cada proyecto es un bloque <article> ... </article>.
+         Aquí solo se ve UNA foto (la de portada). Al hacer clic se
+         abre la página del proyecto (abrigo.html, americana.html...),
+         donde están todas las fotos.
+
+         Cada proyecto es una tarjeta de color, con la foto a un lado
+         y el texto al otro. Las tarjetas se colocan de dos en dos.
+
+         Cada tarjeta tiene cuatro enlaces:
+           - la foto y el título  → abren la página del proyecto
+           - "Patrón" y "Proceso" → abren la página directamente en esa
+                                     sección
+         El "#patron" del final del enlace es el id de esa sección en
+         la página del proyecto (id="patron").
+
+         EL COLOR de cada tarjeta lo decide la clase color-1, color-2,
+         color-3 o color-4 de su <article>. Los colores en sí se cambian
+         en el apartado 1 de style.css.
+
+         PARA PONER LA FOTO DE PORTADA:
+           1. Guarda las fotos del proyecto en su carpeta
+              (ej.: img/abrigo/abrigo-delantero.jpg).
+              Usa nombres en minúsculas, sin espacios ni tildes.
+           2. Sustituye esta línea:
+                <div class="sin-foto">Foto del proyecto</div>
+              por esta:
+                <img src="img/abrigo/abrigo-delantero.jpg" alt="Abrigo de cuadros visto de frente">
+              (alt = descripción breve de la foto, para buscadores y
+              personas con lectores de pantalla)
+           Aquí la foto se recorta a formato 3:4 para que todas las
+           tarjetas midan igual; en la página del proyecto se ve entera.
+
+         PARA AÑADIR UN PROYECTO:
+           1. Copia la PLANTILLA que hay al final de la cuadrícula
+              y pégala debajo del último proyecto.
+           2. Crea su página duplicando abrigo.html (mira las
+              instrucciones al principio de ese archivo).
+           3. Cambia "pagina-del-proyecto.html" por el nombre de la
+              página nueva (aparece CUATRO veces).
+
+         PARA QUITAR UN PROYECTO: borra su <article> entero.
+    -->
+    <section id="trabajos">
+      <p class="etiqueta">Trabajos</p>
+
+      <div class="cuadricula">
+
+        <!-- Proyecto 1 -->
+        <article class="proyecto color-1">
+          <a href="americana.html" class="foto">
+            <img src="img/americana/americana-frente.jpg" alt="Americana marrón vista de frente">
+          </a>
+          <div class="texto">
+            <h3><a href="americana.html">Americana</a></h3>
+            <p class="etiqueta">Patronaje y confección · 2025</p>
+            <p class="descripcion">Americana de mujer de corte clásico, confeccionada en tweed de lana marrón oscuro. Sobre un fondo jaspeado aparecen motas en tonos más claros repartidas al azar. El patrón está hecho a medida, con manga sastre, pinzas delanteras y traseras, y abertura en la espalda. </p>
+            <p class="enlaces">
+              <a href="americana.html#patron">Patrón</a>
+              <a href="americana.html#proceso">Proceso</a>
+            </p>
+          </div>
+        </article>
+
+        <!-- Proyecto 2 -->
+        <article class="proyecto color-2">
+          <a href="abrigo.html" class="foto">
+            <img src="img/abrigo/abrigo-delantero.jpg" alt="Abrigo de cuadros visto de frente">
+          </a>
+          <div class="texto">
+            <h3><a href="abrigo.html">Abrigo</a></h3>
+            <p class="etiqueta">Patronaje y confección · 2026</p>
+            <p class="descripcion">Abrigo largo cruzado, confeccionado en un paño azul marino con pelitos y estampado de cuadros naranjas y verdes. El patrón está hecho a medida. Contiene lazo en la cintura y una abertura trasera.</p>
+            <p class="enlaces">
+              <a href="abrigo.html#patron">Patrón</a>
+              <a href="abrigo.html#proceso">Proceso</a>
+            </p>
+          </div>
+        </article>
+
+        <!-- Proyecto 3 -->
+        <article class="proyecto color-3">
+          <a href="chaleco.html" class="foto">
+            <img src="img/chaleco-negro/chaleco-delantero.jpg" alt="Chaleco estilo chino">
+          </a>
+          <div class="texto">
+            <h3><a href="chaleco.html">Chaleco asimétrico</a></h3>
+            <p class="etiqueta">Patronaje y confección · 2026</p>
+            <p class="descripcion">Chaleco asimétrico estilo chino. Confeccionado en un jacquard negro y forro en algodón. El patrón ha sido realizado a medida, cuenta con un cuello mao, y un corte delantero asimétrico que cierra con dos lazos.  </p>
+            <p class="enlaces">
+              <a href="chaleco.html#patron">Patrón</a>
+              <a href="chaleco.html#proceso">Proceso</a>
+            </p>
+          </div>
+        </article>
+
+        <!-- Proyecto 4 -->
+        <article class="proyecto color-4">
+          <a href="camisa.html" class="foto">
+            <img src="img/camisa-marron/camisa-delantero.jpg" alt="Camisa asimétrica">
+          </a>
+          <div class="texto">
+            <h3><a href="camisa.html">Camisa asimétrica</a></h3>
+            <p class="etiqueta">Patronaje y confección · 2025</p>
+            <p class="descripcion">Camisa con abertura delantera en curva. Confeccionada en una lana delgada en color marrón con líneas beige. Cuello asimétrico con apertura en el lateral derecho. Cansesú también asimétrico en curva. Mangas cortas y anchas.</p>
+            <p class="enlaces">
+              <a href="camisa.html#patron">Patrón</a>
+              <a href="camisa.html#proceso">Proceso</a>
+            </p>
+          </div>
+        </article>
+
+        <!-- PLANTILLA PARA UN PROYECTO NUEVO
+             Copia desde <article> hasta </article>, pégalo encima de
+             esta plantilla (fuera del comentario) y cambia los datos.
+             Para el color, usa color-1, color-2, color-3 o color-4
+             (están definidos en el apartado 1 de style.css).
+
+        <article class="proyecto color-1">
+          <a href="pagina-del-proyecto.html" class="foto">
+            <img src="img/carpeta/foto.jpg" alt="Descripción de la foto">
+          </a>
+          <div class="texto">
+            <h3><a href="pagina-del-proyecto.html">Título del proyecto</a></h3>
+            <p class="etiqueta">Categoría · Año</p>
+            <p class="descripcion">Escribe aquí una o dos frases sobre el proyecto.</p>
+            <p class="enlaces">
+              <a href="pagina-del-proyecto.html#patron">Patrón</a>
+              <a href="pagina-del-proyecto.html#proceso">Proceso</a>
+            </p>
+          </div>
+        </article>
+        -->
+        <!-- Proyecto 6 -->
+         <!--
+        <article class="proyecto">
+          <div class="foto">
+            <div class="sin-foto">Foto del proyecto</div>
+          </div>
+          <h3>Título del proyecto</h3>
+          <p class="etiqueta">Categoría · Año</p>
+          <p class="descripcion">Escribe aquí una o dos frases sobre el proyecto.</p>
+        </article>
+      -->
+      </div>
+    </section>
+
+
+    <!-- ===================== SOBRE MÍ =====================
+         Es un rectángulo de color que ocupa todo el ancho (clase
+         "sobre-mi"; su color se cambia en el apartado 1 de style.css).
+
+         Para tu foto: guárdala como img/marta.jpg y sustituye
+         <div class="sin-foto">Tu foto</div>
+         por
+         <img src="img/marta.jpg" alt="Marta Lanzac Berrocal">
+    -->
+    <!--
+    <section id="sobre-mi">
+      <p class="etiqueta">Sobre mí</p>
+
+      <div class="sobre-mi">
+        <div class="foto">
+          <div class="sin-foto">Tu foto</div>
+        </div>
+
+        <div>
+          <h2>Del laboratorio al taller.</h2>
+          <p>Soy Marta, de Málaga. Me formo en patronaje y confección en un taller de Valencia y quiero dedicarme al diseño de vestuario para cine y teatro.</p>
+          <p>Vengo de la física de partículas: estoy terminando mi doctorado en el experimento ATLAS del CERN. De ahí me llevo una forma de trabajar precisa y metódica, que ahora aplico a la construcción de prendas, desde el patrón hasta la última costura.</p>
+          <p>Edita este texto a tu gusto: qué te inspira, qué tipo de proyectos buscas, con quién te gustaría trabajar.</p>
+        </div>
+      </div>
+    </section>
+    -->
+
+
+    <!-- ===================== CONTACTO =====================
+         Cambia tu-email@ejemplo.com (aparece DOS veces: en el
+         enlace y en el texto visible) y TU_USUARIO por tu
+         usuario de Instagram.
+    -->
+    <section id="contacto">
+      <p class="etiqueta">Contacto</p>
+      <!-- <h2>¿Tienes un proyecto en mente?<br>Hablemos.</h2> -->
+      <ul>
+        <li><a href="mailto:lanzac.berrocal.marta@gmail.com">lanzac.berrocal.marta@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/malabb__/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer>© 2026 Marta Lanzac Berrocal</footer>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Archivos que crea el Mac en cada carpeta (no sirven para la web)
+.DS_Store
+
+# Notas privadas del proyecto (no publicar)
+CLAUDE.md
+LEEME.md

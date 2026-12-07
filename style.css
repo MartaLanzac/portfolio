@@ -1,0 +1,571 @@
+/* =====================================================================
+   style.css — EL ASPECTO DE LA WEB
+   ---------------------------------------------------------------------
+   Este archivo controla cómo se ve todo: colores, letras, tamaños y
+   distribución. El contenido (textos y fotos) está en index.html.
+
+   Cómo se lee una regla CSS:
+
+       .proyecto h3 {       <- A QUÉ se aplica (los títulos h3 de cada proyecto)
+         font-size: 26px;     <- propiedad: valor;
+       }
+
+   Truco: si cambias algo y no te gusta, Cmd+Z y recarga la página.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. COLORES Y TIPOGRAFÍAS
+   Si cambias un valor aquí, cambia en toda la web.
+   Los colores están en formato hexadecimal (#rrggbb). Para elegir
+   otros, busca "color picker" en Google y copia el código.
+   --------------------------------------------------------------------- */
+:root {
+  --fondo:        #fffbea;   /* blanco roto del fondo */
+  --texto:        #5e442e;   /* casi negro, para el texto principal */
+  --texto-suave:  #8f7a66;   /* gris cálido, para etiquetas y detalles */
+  --linea:        #d9c9a8;   /* líneas finas que separan secciones */
+  --hueco-foto:   #ece9e4;   /* gris de los recuadros sin foto */
+
+  /* Espacio a izquierda y derecha de la página (menú, contenido y pie).
+     El contenido ocupa todo el ancho de la pantalla menos este margen.
+     En móvil es más pequeño (apartado 11). */
+  --margen: 14vw;
+
+  /* Colores de las tarjetas de proyecto (clases color-1 ... color-4).
+     Cada una tiene su color de fondo y el color de su texto: con fondos
+     oscuros, texto claro; con fondos claros, texto oscuro. */
+  --fondo-1: #bcd1de;   --texto-1: #5e442e;   /* azul   + marrón  */
+  --fondo-2: #5e442e;   --texto-2: #ffefb9;   /* marrón + crema */
+  --fondo-3: #5e442e;   --texto-3: #ffefb9;   /* marrón + crema */
+  --fondo-4: #bcd1de;   --texto-4: #5e442e;   /* azul   + marrón */
+
+  /* Color del rectángulo de "Sobre mí" */
+  --fondo-sobre-mi: #efe3d0;   --texto-sobre-mi: #2a2218;   /* arena + marrón */
+
+  --letra-titulos: "Cormorant Garamond", Georgia, serif;   /* elegante, con remates */
+  --letra-texto:   "Inter", Helvetica, Arial, sans-serif;  /* limpia, para leer */
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BASE
+   Ajustes generales que afectan a toda la página.
+   --------------------------------------------------------------------- */
+
+/* Quita los márgenes que el navegador pone por defecto */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Al pulsar un enlace del menú, la página se desliza en vez de saltar */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--letra-texto);
+  font-weight: 300;      /* grosor de la letra: 300 = fina, 400 = normal, 500 = media */
+  font-size: 16px;       /* tamaño del texto normal */
+  line-height: 1.7;      /* espacio entre líneas */
+}
+
+/* Los enlaces heredan el color del texto y no van subrayados */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Las fotos llenan su recuadro sin deformarse (recortan lo que sobra) */
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Etiqueta pequeña en mayúsculas ("TRABAJOS", "SOBRE MÍ"...).
+   Se usa en varios sitios, por eso tiene su propia clase. */
+.etiqueta {
+  font-size: 13px;
+  letter-spacing: 0.18em;   /* separación entre letras */
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. CABECERA (menú de arriba)
+   --------------------------------------------------------------------- */
+header {
+  position: sticky;   /* se queda fija arriba al hacer scroll */
+  top: 0;
+  z-index: 10;        /* por encima del resto del contenido */
+  background: var(--fondo);
+  border-bottom: 1px solid var(--linea);
+}
+
+.menu {
+  padding: 18px var(--margen); /* espacio interior: arriba/abajo  izquierda/derecha */
+  display: flex;      /* pone el nombre y los enlaces en una fila */
+  justify-content: space-between;  /* nombre a la izquierda, enlaces a la derecha */
+  align-items: center;
+}
+
+.menu .nombre {
+  font-family: var(--letra-titulos);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.menu ul {
+  list-style: none;   /* quita los puntos de la lista */
+  display: flex;
+  gap: 32px;          /* espacio entre enlaces */
+}
+
+.menu ul a {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+/* Cuando pasas el ratón por encima, el enlace se oscurece */
+.menu ul a:hover {
+  color: var(--texto);
+}
+
+
+/* ---------------------------------------------------------------------
+   4. CONTENEDOR PRINCIPAL Y SECCIONES
+   --------------------------------------------------------------------- */
+/* Ocupa todo el ancho; solo deja el margen de los lados.
+   Si algún día quieres volver a limitar el ancho en pantallas grandes,
+   añade aquí:  max-width: 1600px;  margin: 0 auto;
+   (y lo mismo en .menu y footer, para que sigan alineados) */
+main {
+  padding: 0 var(--margen);
+}
+
+/* Cada sección (Trabajos, Sobre mí, Contacto) tiene una línea arriba */
+section {
+  padding: 80px 0;
+  border-top: 1px solid var(--linea);
+}
+
+/* La etiqueta del principio de cada sección deja espacio debajo */
+section > .etiqueta {
+  margin-bottom: 48px;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. PORTADA (el título grande del principio)
+   --------------------------------------------------------------------- */
+.portada {
+  padding: 120px 0 100px;
+}
+
+.portada h1 {
+  font-family: var(--letra-titulos);
+  font-weight: 400;
+  /* clamp(mínimo, ideal, máximo): el tamaño se adapta a la pantalla */
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 1.05;
+}
+
+.portada .etiqueta {
+  margin-top: 24px;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. TRABAJOS (tarjetas de color, de dos en dos)
+   --------------------------------------------------------------------- */
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* 2 columnas iguales */
+  gap: 32px;                               /* espacio entre tarjetas */
+}
+
+/* Cada tarjeta se divide en dos columnas: la foto a la izquierda y el
+   texto a la derecha.
+   "9fr 11fr" = la columna del texto es un poco más ancha que la de la foto.
+   Para que sean iguales, pon 1fr 1fr.
+   padding = el borde de color que se ve alrededor de la foto.
+   Para un borde más ancho o más fino, cambia ese número. */
+.proyecto {
+  display: grid;
+  grid-template-columns: 9fr 11fr;
+  padding: 20px;
+  border-radius: 6px;
+  overflow: hidden;     /* nada se sale de la tarjeta */
+}
+
+/* Colores de cada tarjeta (los valores están en el apartado 1) */
+.color-1 { background: var(--fondo-1); color: var(--texto-1); }
+.color-2 { background: var(--fondo-2); color: var(--texto-2); }
+.color-3 { background: var(--fondo-3); color: var(--texto-3); }
+.color-4 { background: var(--fondo-4); color: var(--texto-4); }
+
+/* La foto llena toda la altura de la tarjeta.
+   min-height = altura mínima; si el texto es largo, la tarjeta crece
+   y la foto con ella (recortando lo que sobre).
+   max(380px, 30vw) = la mayor de las dos: 380 px, o el 30 % del ancho
+   de la pantalla (vw = "viewport width"). Así, en pantallas grandes las
+   tarjetas crecen a lo alto y no quedan alargadas y bajitas. */
+.proyecto .foto {
+  display: block;       /* la foto es un enlace <a>: así se comporta como un recuadro */
+  aspect-ratio: 1 / 1;
+  align-self: center;
+  overflow: hidden;
+  border-radius: 3px;   /* esquinas de la foto, ligeramente redondeadas */
+  background: var(--hueco-foto);
+  position: relative;   /* punto de referencia para colocar la foto (ver abajo) */
+}
+
+/* position: absolute + inset: 0 = la foto se pega a los cuatro bordes de
+   su recuadro, pero sin influir en su tamaño. Así la altura de la tarjeta
+   la deciden el texto y min-height, y no lo alargada que sea la foto. */
+.proyecto .foto img {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s ease;   /* para el efecto de zoom */
+}
+
+/* Efecto de zoom suave al pasar el ratón por encima de un proyecto.
+   Tiene que ser un poco más que el número de arriba (1.3). */
+.proyecto:hover .foto img {
+  transform: scale(1.03);
+}
+
+/* Columna del texto: centrado en vertical */
+.proyecto .texto {
+  padding: 12px 8px 12px 28px;   /* arriba, derecha, abajo, izquierda */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.proyecto h3 {
+  font-family: var(--letra-titulos);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+/* Dentro de las tarjetas, la etiqueta usa el color del texto de la
+   tarjeta, un poco más transparente (en vez del gris general). */
+.proyecto .etiqueta {
+  font-size: 11px;
+  margin-top: 8px;
+  color: inherit;
+  opacity: 0.75;
+}
+
+.proyecto p.descripcion {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Enlaces "Patrón" y "Proceso" debajo de la descripción */
+.proyecto .enlaces {
+  margin-top: 24px;
+  display: flex;        /* uno al lado del otro */
+  gap: 28px;            /* espacio entre los dos */
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Línea fina debajo de cada enlace, del mismo color que el texto */
+.proyecto .enlaces a {
+  border-bottom: 1px solid currentColor;   /* currentColor = el color del texto */
+  padding-bottom: 2px;
+}
+
+/* Al pasar el ratón por un enlace (título, Patrón, Proceso), se aclara */
+.proyecto .texto a:hover {
+  opacity: 0.6;
+}
+
+/* Texto gris dentro de los recuadros que aún no tienen foto.
+   Cuando pongas todas tus fotos, esta regla deja de usarse. */
+.sin-foto {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+
+/* ---------------------------------------------------------------------
+   7. SOBRE MÍ (rectángulo de color a todo el ancho:
+      foto a la izquierda, texto a la derecha)
+   --------------------------------------------------------------------- */
+.sobre-mi {
+  background: var(--fondo-sobre-mi);
+  color: var(--texto-sobre-mi);
+  border-radius: 6px;
+  padding: 56px;                      /* espacio entre el borde del rectángulo y el contenido */
+  display: grid;
+  /* Columna de la foto: como mucho 420 px (minmax = entre 0 y 420 px).
+     Columna del texto: todo el espacio que queda (1fr). */
+  grid-template-columns: minmax(0, 420px) 1fr;
+  gap: 56px;
+  align-items: center;                /* foto y texto centrados en vertical */
+}
+
+.sobre-mi .foto {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.07);   /* negro casi transparente: un tono algo más oscuro que el fondo */
+}
+
+.sobre-mi h2 {
+  font-family: var(--letra-titulos);
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+/* Líneas de texto no demasiado largas, para leer cómodo
+   (ch = ancho de un carácter: unos 70 caracteres por línea) */
+.sobre-mi p {
+  max-width: 70ch;
+}
+
+/* Espacio entre párrafos */
+.sobre-mi p + p {
+  margin-top: 16px;
+}
+
+
+/* ---------------------------------------------------------------------
+   8. CONTACTO
+   --------------------------------------------------------------------- */
+#contacto h2 {
+  font-family: var(--letra-titulos);
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.15;
+}
+
+#contacto ul {
+  list-style: none;
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;   /* si no caben en una línea, bajan a la siguiente */
+  gap: 16px 48px;
+}
+
+/* Enlaces de contacto con una línea fina debajo */
+#contacto a {
+  font-size: 15px;
+  border-bottom: 1px solid var(--texto);
+  padding-bottom: 2px;
+}
+#contacto a:hover {
+  opacity: 0.55;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. PIE DE PÁGINA
+   --------------------------------------------------------------------- */
+footer {
+  padding: 40px var(--margen) 56px;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+
+/* ---------------------------------------------------------------------
+   10. PÁGINA DE PROYECTO (abrigo.html, americana.html...)
+   A la izquierda, el contenido: título, texto y tres secciones de fotos
+   (la prenda, el patrón y el proceso). A la derecha, un índice pequeño.
+   --------------------------------------------------------------------- */
+
+/* Dos columnas: contenido (todo el espacio que sobra, 1fr) e índice (200 px).
+   gap = separación entre el contenido y el índice. */
+.pagina-proyecto {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 64px;
+}
+
+/* El índice se queda fijo mientras bajas por la página (sticky).
+   top = a qué distancia del borde superior se queda pegado
+   (algo más que la altura del menú, que también está fijo). */
+.indice {
+  position: sticky;
+  top: 110px;
+  align-self: start;    /* necesario para que sticky funcione dentro de la rejilla */
+  margin-top: 72px;     /* lo alinea con el principio del título */
+  font-size: 14px;
+}
+
+.indice ul {
+  list-style: none;
+}
+
+/* Espacio entre el grupo de secciones y el de "Volver arriba" */
+.indice ul + ul {
+  margin-top: 28px;
+}
+
+.indice li + li {
+  margin-top: 10px;     /* espacio entre enlaces */
+}
+
+.indice a {
+  color: var(--texto-suave);
+}
+.indice a:hover {
+  color: var(--texto);
+}
+
+/* Cada sección de fotos (la prenda, patrón, proceso).
+   Aquí se anulan la línea y el espacio que tienen las secciones de la
+   portada (apartado 4), porque en esta página no hacen falta. */
+.pagina-proyecto .apartado {
+  border-top: none;
+  padding: 0;
+  /* Al saltar a una sección desde el índice, deja este espacio arriba
+     para que el título no quede tapado por el menú fijo. */
+  scroll-margin-top: 100px;
+}
+
+/* Título de cada sección ("La prenda", "Patrón", "Proceso") */
+.apartado h2 {
+  font-family: var(--letra-titulos);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+/* Bloque del título y el texto */
+.ficha {
+  padding: 72px 0 56px;
+  max-width: 680px;     /* líneas no demasiado largas, para leer cómodo */
+}
+
+/* Enlace "← Trabajos" para volver a la página principal */
+.ficha .volver {
+  display: inline-block;
+  margin-bottom: 32px;
+}
+.ficha .volver:hover {
+  color: var(--texto);
+}
+
+.ficha h1 {
+  font-family: var(--letra-titulos);
+  font-weight: 400;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.1;
+}
+
+.ficha .etiqueta {
+  margin-top: 12px;
+}
+
+.ficha .descripcion {
+  margin-top: 28px;
+}
+
+/* Las fotos: cuadrícula de 2 columnas.
+   Para fotos más grandes (una sola columna), pon 1fr en vez de repeat(2, 1fr). */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 96px;
+}
+
+/* En la galería las fotos se ven enteras, con su proporción original.
+   (La regla general de img, en el apartado 2, las recortaría.) */
+.galeria img {
+  height: auto;
+}
+
+/* Huecos grises mientras un proyecto no tiene fotos */
+.galeria .sin-foto {
+  aspect-ratio: 3 / 4;
+  background: var(--hueco-foto);
+}
+
+
+/* ---------------------------------------------------------------------
+   11. MÓVIL Y TABLET
+   Las reglas de dentro de @media solo se aplican cuando la pantalla
+   es más estrecha que el número indicado. Así la web se adapta.
+   --------------------------------------------------------------------- */
+
+/* Tablets (pantallas de menos de 900 px de ancho) */
+@media (max-width: 900px) {
+  .cuadricula { grid-template-columns: 1fr; }   /* una tarjeta debajo de otra */
+  .sobre-mi   { grid-template-columns: 1fr; gap: 40px; padding: 40px; }  /* foto encima del texto */
+  .sobre-mi .foto { max-width: 360px; }
+  :root            { --margen: 32px; }               /* márgenes laterales más pequeños */
+
+  /* PÁGINA DE PROYECTO: una sola columna. El índice deja de estar a la
+     derecha y se convierte en una barra horizontal, fija debajo del menú. */
+  .pagina-proyecto { grid-template-columns: 1fr; gap: 0; }
+  .indice {
+    order: -1;               /* la coloca ANTES del contenido (arriba del todo) */
+    top: 72px;               /* se queda pegada justo debajo del menú (que mide unos 72 px) */
+    z-index: 5;              /* por encima de las fotos al hacer scroll */
+    margin: 0 calc(-1 * var(--margen));   /* ocupa todo el ancho, de borde a borde... */
+    padding: 12px var(--margen);           /* ...pero con el texto alineado con el resto */
+    background: var(--fondo);              /* fondo opaco, para que no se vean las fotos detrás */
+    border-bottom: 1px solid var(--linea);
+  }
+  .indice ul:first-child { display: flex; gap: 24px; }   /* enlaces en fila */
+  .indice ul + ul        { display: none; }              /* sin "Volver arriba" ni "Todos los trabajos" */
+  .indice li + li        { margin-top: 0; }
+  .indice a {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  /* Al saltar a una sección, deja sitio para el menú + la barra */
+  .pagina-proyecto .apartado { scroll-margin-top: 130px; }
+}
+
+/* Móviles (pantallas de menos de 600 px de ancho) */
+@media (max-width: 600px) {
+  /* En móvil, el nombre va arriba y los enlaces debajo */
+  :root          { --margen: 20px; }                       /* márgenes laterales más pequeños */
+  .menu          { padding: 14px var(--margen); flex-direction: column; align-items: flex-start; gap: 6px; }
+  .menu .nombre  { font-size: 20px; }
+  .menu ul       { gap: 20px; }
+  .menu ul a     { font-size: 11px; white-space: nowrap; }  /* nowrap = no partir "Sobre mí" en dos líneas */
+  .portada       { padding: 72px 0 64px; }
+  .proyecto      { grid-template-columns: 1fr; }          /* en la tarjeta, foto encima del texto */
+  .proyecto .foto { min-height: 0; aspect-ratio: 4 / 5; }
+  .proyecto      { padding: 14px; }                       /* borde de color más fino */
+  .proyecto .texto { padding: 20px 6px 8px; }
+  .sobre-mi      { padding: 24px; }
+  section        { padding: 56px 0; }
+  .ficha         { padding: 48px 0 40px; }
+  .galeria       { gap: 8px; padding-bottom: 56px; }      /* 2 columnas de fotos, más juntas */
+  .apartado h2   { font-size: 30px; margin-bottom: 16px; }
+  .indice        { top: 92px; }                           /* en móvil el menú es más alto (2 líneas) */
+  .pagina-proyecto .apartado { scroll-margin-top: 150px; }
+}

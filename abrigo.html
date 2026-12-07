@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  abrigo.html — PÁGINA DE UN PROYECTO
+  ---------------------------------------------------------------------
+  Se abre al hacer clic en el proyecto "Abrigo" de la página principal.
+  Todas las páginas de proyecto (abrigo.html, americana.html,
+  camisas.html...) tienen exactamente la misma
+  estructura: solo cambian los textos y las fotos.
+
+  PARA CREAR LA PÁGINA DE UN PROYECTO NUEVO:
+    1. Duplica este archivo (clic derecho en VS Code → Copiar / Pegar)
+       y ponle un nombre sin espacios ni tildes: vestido.html
+    2. Cambia el <title>, el título, la etiqueta, la descripción y las fotos.
+    3. En index.html, enlaza el proyecto a la página nueva
+       (mira el comentario de la sección TRABAJOS).
+  =====================================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Abrigo — Marta Lanzac Berrocal</title>
+  <meta name="description" content="Abrigo: patronaje y confección. Portfolio de Marta Lanzac Berrocal.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== CABECERA / MENÚ =====================
+       Igual que en index.html, pero los enlaces empiezan por
+       "index.html", porque las secciones están en esa otra página.
+  -->
+  <header>
+    <nav class="menu">
+      <a href="index.html" class="nombre">Marta Lanzac Berrocal</a>
+      <ul>
+        <li><a href="index.html#trabajos">Trabajos</a></li>
+        <!-- <li><a href="index.html#sobre-mi">Sobre mí</a></li> -->
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- =====================================================================
+         La página tiene dos columnas:
+           - a la izquierda, el contenido: título, texto y tres secciones
+             de fotos (la prenda, el patrón y el proceso);
+           - a la derecha, un índice pequeño que se queda fijo al bajar.
+         Cada sección tiene un id (id="prenda", id="patron", id="proceso").
+         El índice y las tarjetas de la portada enlazan a esos id.
+         ===================================================================== -->
+    <div class="pagina-proyecto">
+
+      <div class="contenido">
+
+        <!-- ===================== TÍTULO Y TEXTO ===================== -->
+        <div class="ficha">
+          <a href="index.html#trabajos" class="etiqueta volver">← Trabajos</a>
+          <h1>Abrigo</h1>
+          <p class="etiqueta">Patronaje y confección · 2026</p>
+          <p class="descripcion">Abrigo largo cruzado, confeccionado en un paño azul marino con pelitos y estampado de cuadros naranjas y verdes. El patrón está hecho a medida. Contiene lazo en la cintura y una abertura trasera.</p>
+        </div>
+
+
+        <!-- ===================== FOTOS =====================
+             Cada <img> es una foto. Se muestran en dos columnas, en el
+             mismo orden en que aparecen aquí, y se ven enteras (sin recortar).
+
+               src = dónde está la foto   (img/abrigo/...)
+               alt = descripción breve, para buscadores y para personas
+                     con lectores de pantalla.
+
+
+             En PATRÓN y PROCESO, cada <div class="sin-foto">Foto 1</div>
+             es un hueco gris. Sustitúyelo por una línea <img>, por ejemplo:
+               <img src="img/abrigo/patron-1.jpg" alt="Patrón del delantero">
+        -->
+
+        <!-- 1. La prenda acabada -->
+        <section id="prenda" class="apartado">
+          <h2>La prenda</h2>
+          <div class="galeria">
+        <img src="img/abrigo/abrigo-delantero.jpg" alt="Abrigo de cuadros visto de frente, con el cinturón atado">
+        <img src="img/abrigo/abrigo-delantero2.jpg" alt="Abrigo de cuadros visto de frente, con el cinturón suelto">
+        <img src="img/abrigo/abrigo-trasero.jpg" alt="Abrigo visto de espaldas">
+        <img src="img/abrigo/abrigo-cuello.jpg" alt="Detalle del cuello del abrigo por detrás">
+        <img src="img/abrigo/abrigo-anterior.jpg" alt="Detalle del forro verde en el delantero del abrigo">
+        <img src="img/abrigo/abrigo-bolsillo.jpg" alt="Detalle del bolsillo del abrigo">
+        <img src="img/abrigo/abrigo-lateral.jpg" alt="Detalle del lateral del abrigo con la trabilla del cinturón">
+        <img src="img/abrigo/abrigo-raja.jpg" alt="Detalle de la abertura trasera del abrigo">
+          </div>
+        </section>
+
+        <!-- 2. El patrón -->
+        <section id="patron" class="apartado">
+          <h2>Patrón</h2>
+          <div class="galeria">
+        
+          </div>
+        </section>
+
+        <!-- 3. El proceso -->
+        <section id="proceso" class="apartado">
+          <h2>Proceso</h2>
+          <div class="galeria">
+          
+          </div>
+        </section>
+
+      </div>
+
+
+      <!-- ===================== ÍNDICE (columna derecha) =====================
+           Cada enlace lleva a la sección con ese id. "#" solo = principio
+           de la página. Si añades una sección nueva, ponle un id y añade
+           aquí su enlace.
+      -->
+      <nav class="indice">
+        <ul>
+          <li><a href="#prenda">La prenda</a></li>
+          <li><a href="#patron">Patrón</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+        </ul>
+        <ul>
+          <li><a href="#">Volver arriba</a></li>
+          <li><a href="index.html#trabajos">Todos los trabajos</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+  </main>
+
+
+  <footer>© 2026 Marta Lanzac Berrocal</footer>
+
+</body>
+</html>
